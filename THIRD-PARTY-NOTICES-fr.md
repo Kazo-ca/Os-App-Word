@@ -4,7 +4,8 @@
 
 Kazo Word est sous licence MIT ([LICENSE](LICENSE)). Son code C#, son proxy d'iframe
 (`src/Kazo.Word/wwwroot/host/`), son module côté OS (`src/Kazo.Word/wwwroot/js/`) et son icône
-(`src/Kazo.Word/wwwroot/icons/app.svg`, `store/icon.png`) sont l'œuvre de ce dépôt.
+(`src/Kazo.Word/wwwroot/icons/app.svg`, `store/icon.png`) et ses icônes de document
+(`src/Kazo.Word/wwwroot/icons/files/`) sont l'œuvre de ce dépôt.
 
 Il embarque une seule œuvre tierce, **WordCraft**, qui apporte ses propres éléments tiers.
 
