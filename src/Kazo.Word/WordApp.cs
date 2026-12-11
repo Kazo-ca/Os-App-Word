@@ -44,7 +44,7 @@ public sealed class WordApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.1.5";
+    public override string Version => "0.1.6";
 
     /// <inheritdoc />
     /// <remarks>
@@ -83,7 +83,11 @@ public sealed class WordApp : AppDefinition
 
     /// <inheritdoc />
     public override IReadOnlyList<AssetManifest> Assets =>
-        [new("icons/app.svg", AssetKind.Image, new string('0', 64), "app-icon")];
+        [
+            new("icons/app.svg", AssetKind.Image, new string('0', 64), "app-icon"),
+            // Document icons of the word-processing formats, shown by the File Explorer (ADR 0293).
+            .. DocumentFormats.FileIcons.Select(icon => new AssetManifest(icon, AssetKind.Image, new string('0', 64), "file-icon")),
+        ];
 
     /// <inheritdoc />
     /// <remarks>

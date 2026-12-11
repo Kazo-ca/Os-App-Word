@@ -65,8 +65,27 @@ public static class DocumentFormats
             .Select(group => new FileHandler(
                 group.Key,
                 [.. group.Select(format => format.Extension)],
-                group.First().IsDefault ? ["open", "edit"] : ["open"])),
+                group.First().IsDefault ? ["open", "edit"] : ["open"])
+            {
+                Icon = group.First().IsDefault ? FileIconOf(group.First()) : null,
+            }),
     ];
+
+    /// <summary>
+    /// Gets the document icons of the word-processing formats (Kazo OS ADR 0293): one image per
+    /// media type, named after its first extension, declared as assets of the app.
+    /// </summary>
+    public static IReadOnlyList<string> FileIcons { get; } =
+    [
+        .. FileHandlers
+            .Select(handler => handler.Icon)
+            .OfType<string>(),
+    ];
+
+    /// <summary>Gets the package path of a format's document icon, such as <c>icons/files/docx.svg</c>.</summary>
+    /// <param name="format">A word-processing format.</param>
+    /// <returns>The icon's path in the app package.</returns>
+    private static string FileIconOf(DocumentFormat format) => $"icons/files/{format.Extension.TrimStart('.')}.svg";
 
     /// <summary>Gets the extension of a file name or path, lowercase with its dot; empty when it has none.</summary>
     /// <param name="fileName">A file name or a path.</param>
