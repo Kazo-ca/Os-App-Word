@@ -21,7 +21,7 @@ tests and the completion criterion. Each work-item thread starts from this page.
 | 16 | No Kazo menu for v1: WordCraft's File tab is enough (the SDK gives no window menu yet). | Benoit, 2026-11-13 |
 | 17 | Kazo OS raises its maximum file size (16 MiB today, ADR 0094) so the 60 MB `.wasm` installs: Kazo OS ADR 0245, 128 MiB per file, released in Kazo OS 3.3.2. | Benoit, 2026-11-13 |
 | 18 | The first Store version stays **0.1.0** (the manifest's version): the number says it is a first trial, WordCraft being in alpha. | Benoit, 2026-11-13 |
-| 19 | The Kazo Word window stays on its screen (`window.canChangeScreen: false`, Kazo OS ADR 0263, issue #19): changing screen reloads the WordCraft iframe. Kazo Word 0.1.1 declares it and needs Kazo OS 3.3.3. | Benoit, 2026-11-13 |
+| 19 | The Kazo Word window stays on its screen (`window.canChangeScreen: false`, Kazo OS ADR 0263, issue #19): changing screen reloads the WordCraft iframe. Kazo Word 0.1.1 declares it and needs Kazo OS 3.3.3. Since 0.1.7 (2026-12-19, issue #37): `screenChange: "restart"` replaces `canChangeScreen: false` (Kazo OS ADR 0295, Kazo OS 3.8.0): the app changes screen or goes out to the computer's desktop by restarting, after a warning, and opens its last file again. | Benoit, 2026-11-13 |
 
 ## 2. The three parts
 

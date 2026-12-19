@@ -35,11 +35,13 @@ public sealed class ManifestTests
     }
 
     [Fact]
-    public void The_window_stays_on_its_screen()
+    public void The_window_restarts_to_change_screen_because_moving_it_reloads_WordCraft()
     {
-        // Decision 19 (Kazo OS ADR 0263, issue #19): changing screen reloads the WordCraft iframe.
+        // Kazo OS ADR 0295: another screen or the computer's desktop is another document, where the
+        // iframe would reload, so Kazo OS warns, closes the app and starts it again there.
         WindowOptions window = Assert.IsType<WindowOptions>(_app.Window);
-        Assert.False(window.CanChangeScreen);
+        Assert.True(window.CanChangeScreen);
+        Assert.Equal(WindowScreenChange.Restart, window.ScreenChange);
     }
 
     [Fact]
