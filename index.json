@@ -2,6 +2,11 @@
   "appId": "ca.kazo.word",
   "versions": [
     {
+      "version": "0.1.7",
+      "path": "0.1.7/ca.kazo.word-0.1.7.kazoapp",
+      "sha256": "c24889e61dddef4c3ed2c770bf357fb7c4ffe1e341c913a6eec0c7ebcdb60c65"
+    },
+    {
       "version": "0.1.7-beta.2",
       "path": "0.1.7-beta.2/ca.kazo.word-0.1.7-beta.2.kazoapp",
       "sha256": "5bd7a5a901415b1dd709603319708f9c09a167b713ef60540bb06135117f99c6"
